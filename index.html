@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Nadine O. Maligalig</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+
+body{
+    margin:0;
+    height:100vh;
+    font-family:'Cormorant Garamond', serif;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    position:relative;
+    overflow:hidden;
+}
+
+/* Blurred background layer */
+body::before{
+    content:"";
+    position:fixed;
+    inset:0;
+    background:url("room.jpg") center/cover no-repeat;
+    filter: blur(8px);
+    transform: scale(1.1);
+    z-index:-1;
+    animation: lightFlicker 6s infinite ease-in-out;
+}
+
+.container{
+    position:relative;
+    z-index:2;
+    width:88%;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    transition: opacity 0.5s ease;
+}
+
+/* LEFT SIDE */
+
+.left{
+    color:white;
+    max-width:480px;
+    text-align:center;
+}
+
+.left h1{
+    font-size:52px;
+    margin-bottom:20px;
+    font-weight:700;
+    letter-spacing:1px;
+
+    text-shadow:
+        0 2px 4px rgba(0,0,0,0.4),
+        0 6px 18px rgba(0,0,0,0.35);
+}
+
+.img-wrap{
+    position:relative;
+    width:350px;
+    margin:20px auto;
+}
+
+.img-wrap img{
+    width:100%;
+    display:block;
+    filter: drop-shadow(0 25px 40px rgba(0,0,0,0.6));
+    -webkit-mask-image: linear-gradient(to bottom, black 70%, transparent 100%);
+    mask-image: linear-gradient(to bottom, black 70%, transparent 100%);
+}
+
+.left p{
+    line-height:1.7;
+    font-size:18px;
+    opacity:0.95;
+}
+
+/* BOOK SIDE */
+
+.book-container{
+    position:relative;
+    perspective:1400px;
+}
+
+.book{
+    width:1000px;
+    filter:drop-shadow(0 40px 70px rgba(0,0,0,0.8));
+}
+
+.float-wrapper{
+    animation: floatBook 2.5s ease-in-out infinite;
+}
+
+.shadow{
+    position:absolute;
+    width:65%;
+    height:45px;
+    background:rgba(0,0,0,0.7);
+    filter:blur(30px);
+    bottom:-35px;
+    left:18%;
+}
+
+/* Arrow */
+
+.arrow{
+    position:absolute;
+    right:128px;
+    top:235px;
+    transform:translateY(-50%);
+    width:110px;
+    cursor:pointer;
+    transition:0.3s ease;
+    animation: floatBook 3.8s ease-in-out infinite;
+    filter: drop-shadow(0 15px 25px rgba(0,0,0,0.8));
+}
+
+.arrow:hover{
+    transform:translateY(-50%) scale(1.15);
+}
+
+/* Animations */
+
+@keyframes floatBook {
+    0% { transform: translateY(0px); }
+    50% { transform: translateY(-8px); }
+    100% { transform: translateY(0px); }
+}
+
+@keyframes floatDust{
+    from{ transform:translateY(0px); }
+    to{ transform:translateY(-110vh); }
+}
+
+@keyframes lightFlicker {
+    0%,100% { opacity:1; }
+    50% { opacity:0.9; }
+}
+
+.dust{
+    position:fixed;
+    bottom:-10px;
+    width:4px;
+    height:4px;
+    background:white;
+    border-radius:50%;
+    pointer-events:none;
+    animation: floatDust linear infinite;
+}
+
+/* SOUND BUTTON */
+
+.sound-toggle{
+    position:fixed;
+    top:30px;
+    right:40px;
+    width:55px;
+    height:55px;
+    border-radius:50%;
+    background:rgba(255,255,255,0.15);
+    backdrop-filter:blur(8px);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    color:white;
+    font-size:22px;
+    cursor:pointer;
+    z-index:999;
+    box-shadow:0 0 18px rgba(255,255,255,0.5);
+    transition:0.3s ease;
+    animation:soundGlow 2s ease-in-out infinite;
+}
+
+.sound-toggle:hover{
+    transform:scale(1.15);
+}
+
+@keyframes soundGlow{
+    0%{ box-shadow:0 0 10px rgba(255,255,255,0.3); }
+    50%{ box-shadow:0 0 25px rgba(255,255,255,0.8); }
+    100%{ box-shadow:0 0 10px rgba(255,255,255,0.3); }
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="left">
+
+<h1 class="typing">NADINE O. MALIGALIG</h1>
+
+<div class="img-wrap">
+<img src="nadine-illustration.png">
+</div>
+
+<p>
+STEM scholar with consistent honors and leadership experience.
+Passionate about innovation, technology, and analytical problem-solving.
+</p>
+
+</div>
+
+<div class="book-container float-wrapper">
+
+<img src="book-cover.png" class="book">
+
+<div class="shadow"></div>
+
+<a href="Maligalig_E-Profile.html">
+<img src="right-btn.png" class="arrow">
+</a>
+
+</div>
+
+</div>
+
+<div class="sound-toggle" id="soundToggle">
+<i id="soundIcon" class="fa-solid fa-volume-xmark"></i>
+</div>
+
+<audio id="bgSound" loop preload="auto">
+<source src="ambient.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+
+/* PARALLAX BACKGROUND */
+
+document.addEventListener("mousemove", function(e){
+const x = (window.innerWidth / 2 - e.pageX) / 60;
+const y = (window.innerHeight / 2 - e.pageY) / 60;
+
+document.body.style.backgroundPosition =
+50 + x + "% " + (50 + y) + "%";
+});
+
+/* PAGE TRANSITION */
+
+document.querySelector(".arrow").addEventListener("click", function(e){
+
+e.preventDefault();
+
+const container = document.querySelector(".container");
+
+container.style.opacity = "0";
+
+setTimeout(()=>{
+window.location = this.parentElement.href;
+}, 500);
+
+});
+
+/* DUST PARTICLES */
+
+for(let i=0;i<20;i++){
+
+const dust=document.createElement("div");
+
+dust.classList.add("dust");
+
+dust.style.left=Math.random()*100+"vw";
+
+dust.style.animationDuration=5+Math.random()*5+"s";
+
+dust.style.opacity=Math.random()*0.5;
+
+document.body.appendChild(dust);
+
+}
+
+/* ARROW GLOW */
+
+const arrow = document.querySelector(".arrow");
+
+document.addEventListener("mousemove",(e)=>{
+
+const rect = arrow.getBoundingClientRect();
+
+const dx = e.clientX-(rect.left+rect.width/2);
+
+const dy = e.clientY-(rect.top+rect.height/2);
+
+const distance=Math.sqrt(dx*dx+dy*dy);
+
+if(distance<150){
+arrow.style.filter="drop-shadow(0 0 25px rgba(255,255,255,0.8))";
+}else{
+arrow.style.filter="drop-shadow(0 15px 25px rgba(0,0,0,0.8))";
+}
+
+});
+
+/* BOOK CLICK ANIMATION */
+
+document.querySelector(".arrow").addEventListener("click",function(e){
+
+e.preventDefault();
+
+const wrapper=document.querySelector(".float-wrapper");
+
+wrapper.style.transform="rotateY(-15deg) scale(0.95)";
+
+wrapper.style.transition="0.4s ease";
+
+setTimeout(()=>{
+window.location=this.parentElement.href;
+},400);
+
+});
+
+/* SOUND TOGGLE */
+
+const sound=document.getElementById("bgSound");
+
+const toggle=document.getElementById("soundToggle");
+
+const icon=document.getElementById("soundIcon");
+
+let playing=false;
+
+toggle.addEventListener("click",()=>{
+
+if(!playing){
+
+sound.volume=0.35;
+
+sound.play();
+
+icon.classList.replace("fa-volume-xmark","fa-volume-high");
+
+playing=true;
+
+}else{
+
+sound.pause();
+
+icon.classList.replace("fa-volume-high","fa-volume-xmark");
+
+playing=false;
+
+}
+
+});
+
+</script>
+
+</body>
+</html>
